@@ -17,6 +17,8 @@ def main():
     try:
         if args.show_schema:
             print(resources.files("rgscore").joinpath("model/addrMap-schema.json").read_text())
+        elif args.regListFile is None:
+            parser.print_help()
         else:
             input_file = Path(args.regListFile)
             AddrMap.new_instance_from_file(args.regListFile, validate_schema=True)
