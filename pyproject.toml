@@ -17,8 +17,10 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
+    "argparse>=1.4.0",
     "bitstring >= 5.0.0, < 6.0.0",
     "i2c-api>=0.22.0, < 2.0.0",
+    "jsonschema>=4.26.0",
     "pydantic>=2.14.1",
     "requests>=2.34.2",
     "tabulate>=0.10.0",
@@ -37,9 +39,16 @@ enabled = true
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"*" = ["*.json"]
+
+
 [tool.ruff]
 line-length = 120
 src = ["src", "tests"]
+
+[project.scripts]
+validate_addrMap_json = "rgscore.validateAddMapJsonCLI:main"
 
 [tool.ruff.lint]
 select = [

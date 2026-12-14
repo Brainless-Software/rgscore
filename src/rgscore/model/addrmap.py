@@ -2,12 +2,14 @@ import dataclasses
 import hashlib
 import json
 from collections.abc import Callable
+from importlib import resources
 from os import getenv
 from pathlib import Path
 from threading import Lock
 from typing import Self
 
 import requests
+from jsonschema import validate
 from requests import HTTPError
 
 from rgscore.model.device import Device, default_device
@@ -243,7 +245,7 @@ class AddrMap:
         )
 
     @staticmethod
-    def from_json_def(json_str: str, link: RLink | None = None) -> "AddrMap":
+    def from_json_def(json_str: str, link: RLink | None = None, validate_schema: bool = False) -> "AddrMap":
         """
         Imports a AddrMap definition from a json string returning new instance of AddrMap. Input string must
         be a json document conforming to the AddrMap-scheme.json schema file.
@@ -251,14 +253,18 @@ class AddrMap:
         Args:
             json_str: string holding json serialization of AddrMap.
             link: optional RLink connecting this AddrMap to physical hardware. Default is None.
+            validate_schema: if set to True (deault is False), then input json will be validated agains
+                authoritative json-schema file.
 
         Returns:
             New instance of AddrMap.
         """
-        return AddrMap(link=link).__load_from_json_def(json_str)
+        return AddrMap(link=link).__load_from_json_def(json_str, validate_schema)
 
-    def __load_from_json_def(self, json_str: str) -> Self:
+    def __load_from_json_def(self, json_str: str, validate_schema: bool) -> Self:
         data = json.loads(json_str)
+        if validate_schema:
+            validate(data, json.loads(resources.files("rgscore").joinpath("model/addrMap-schema.json").read_text()))
         if data["class"] != "AddrMap":
             raise ValueError("Provided json document does not represent AddrMap")
         elif data["version"] != 1:
@@ -271,13 +277,15 @@ class AddrMap:
         return self
 
     @staticmethod
-    def new_instance_from_file(file: Path | str, link: RLink | None = None) -> "AddrMap":
+    def new_instance_from_file(file: Path | str, link: RLink | None = None, validate_schema: bool = False) -> "AddrMap":
         """
         Creates instance of AddrMap from json data stored in the file.
 
         Args:
             file: name of the file.
             link: optional RLink connecting this AddrMap to physical hardware. Default is None.
+            validate_schema: if set to True (deault is False), then input json will be validated agains
+                authoritative json-schema file.
 
         Returns:
             AddrMap: new instance with data loaded from the file.
@@ -285,11 +293,15 @@ class AddrMap:
         Raises:
             ValueError: if file contains an invalid json.
         """
-        return AddrMap.from_json_def(Path(file).read_text(), link)
+        return AddrMap.from_json_def(Path(file).read_text(), link, validate_schema)
 
     @staticmethod
     def new_instance_from_url(
-        url: str, link: RLink | None = None, cache: bool = True, force_reload: bool = False
+        url: str,
+        link: RLink | None = None,
+        cache: bool = True,
+        force_reload: bool = False,
+        validate_schema: bool = False,
     ) -> "AddrMap":
         """
         Creates instance of AddrMap from json data stored in the url. Cache directory root will be ~/.rgscore/cache
@@ -304,6 +316,8 @@ class AddrMap:
             force_reload: If True and cache==True then load from URL even if data is available in the cache.
                 If False, then load from URL only when data is not available in the cache. If cache==False,
                 then this argument has no effect.
+            validate_schema: if set to True (deault is False), then input json will be validated agains
+                authoritative json-schema file.
 
         Returns:
             AddrMap: new instance with data loaded from provided URL.
@@ -326,11 +340,11 @@ class AddrMap:
                 if response.status_code == 200:
                     json_source = response.text
                     cache_file_path.write_text(json_source)
-                    return AddrMap.from_json_def(json_source, link)
+                    return AddrMap.from_json_def(json_source, link, validate_schema)
                 else:
                     raise HTTPError(f"Invalid response code {response.status_code}")
             else:
-                return AddrMap.from_json_def(cache_file_path.read_text(), link)
+                return AddrMap.from_json_def(cache_file_path.read_text(), link, validate_schema)
 
         else:
             response = requests.get(url)
