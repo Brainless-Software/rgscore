@@ -364,6 +364,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#json-validation-on-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Validation on load
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -453,6 +464,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validator-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema validation CLI tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -495,6 +533,17 @@
     <span class="md-ellipsis">
       
         Loading addrMap from URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-validation-on-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Validation on load
       
     </span>
   </a>
@@ -544,6 +593,14 @@ directory, so that subsequent calls to this function will load addrMap from
 cache. Cache can be refreshed if <code>force_reload=True</code> argument is set.</p>
 <p>To change cache location you can set <code>RGSCORE_CACHE_DIR</code> environment variable
 to another folder.</p>
+<h2 id="json-validation-on-load">JSON Validation on load<a class="headerlink" href="#json-validation-on-load" title="Permanent link">&para;</a></h2>
+<p>Both method have argument <code>validate_schema</code> which can be set to True to force schema validation on load. This can add some time to creating instance of <code>AddrMap</code>, this default value is for this argument is <code>False</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">rgscore</span><span class="w"> </span><span class="kn">import</span> <span class="n">AddrMap</span>
+
+<span class="n">addrMap</span> <span class="o">=</span> <span class="n">AddrMap</span><span class="o">.</span><span class="n">new_instance_from_url</span><span class="p">(</span>
+    <span class="s2">&quot;https://.../addrMap.json&quot;</span><span class="p">,</span> <span class="n">validate_schema</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 
@@ -593,7 +650,7 @@ to another folder.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
