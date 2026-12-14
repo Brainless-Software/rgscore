@@ -474,19 +474,30 @@ json file using an LLM agent such as Claude or OpenCode. </p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>rgscore
 </code></pre></div>
 <p>This will install command line application <code>validate_addrMap_json</code>.</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>validate_addrMap_json<span class="w"> </span>-h
-usage:<span class="w"> </span>validate_addrMap_json<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>regListFile
+<div class="highlight"><pre><span></span><code>usage:<span class="w"> </span>validate_addrMap_json<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="w"> </span><span class="p">|</span><span class="w"> </span>regListFile<span class="o">]</span>
 
 Validates<span class="w"> </span>regList/addrMap<span class="w"> </span>json<span class="w"> </span>files.
 
 positional<span class="w"> </span>arguments:
-<span class="w">  </span>regListFile<span class="w">  </span>Positional<span class="w"> </span>argument:<span class="w"> </span>regList/addrMap<span class="w"> </span>file<span class="w"> </span>to<span class="w"> </span>validate
+<span class="w">  </span>regListFile<span class="w">        </span>Positional<span class="w"> </span>argument:<span class="w"> </span>regList/addrMap<span class="w"> </span>file<span class="w"> </span>to<span class="w"> </span>validate
 
 options:
-<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">   </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">         </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+<span class="w">  </span>-s,<span class="w"> </span>--show-schema<span class="w">  </span>Prints<span class="w"> </span>out<span class="w"> </span>json<span class="w"> </span>schema<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>validate<span class="w"> </span>input<span class="w"> </span>file
 </code></pre></div>
 <p>to update it to a latest version run</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>upgrade<span class="w"> </span>rgscore
+</code></pre></div>
+<p>A successful validation will look like so:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>validate_addrMap_json<span class="w"> </span>regList.json<span class="w"> </span>
+regList.json<span class="w"> </span>-<span class="w"> </span>VALID
+</code></pre></div>
+<p>and failed one:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>validate_addrMap_json<span class="w"> </span>regList.json
+Error:<span class="w"> </span><span class="s1">&#39;class&#39;</span><span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>required<span class="w"> </span>property
+
+Failed<span class="w"> </span>validating<span class="w"> </span><span class="s1">&#39;required&#39;</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>schema:
+...
 </code></pre></div>
 
 
